@@ -41,11 +41,12 @@ KNOWN_PAGES = {
     "/investigacion": "Vídeos de archivo",
     "/recopilacion": "Recopilación multimedia (imágenes, vídeos, descargas)",
     "/bibliografia": "Bibliografía y fuentes",
+    "/sellos": "Los sellos de la Expo: los sellos y pegatinas del pasaporte, con un pasaporte para sellar",
     "/colabora": "Cómo colaborar en el proyecto",
     "/ayuda": "Ayuda de la web",
 }
 # prefijos permitidos para navegación (incluye deep-links a fichas)
-_NAV_ALLOW = re.compile(r"^/(mapa|re-memories|fotos|zonas|foro|investigacion|recopilacion|bibliografia|colabora|ayuda)(/|$|\?)")
+_NAV_ALLOW = re.compile(r"^/(mapa|re-memories|fotos|zonas|foro|investigacion|recopilacion|bibliografia|sellos|colabora|ayuda)(/|$|\?)")
 
 SOCIAL = [
     (re.compile(r"\b(hola|buenas|hey|eoo?|saludos)\b", re.I),
@@ -296,6 +297,7 @@ _GO_VERB = re.compile(
     r"(ll[eé]vame|ll[eé]vate|quiero ir|c[oó]mo (voy|llego)|vamos a|vayamos|\bir a\b|\bir al\b|"
     r"\bve a\b|\bve al\b|\bvete a\b|\babre\b|\babrir\b|ll[eé]vanos|acc[eé]der a)", re.I)
 _NAV_TARGETS = [
+    (re.compile(r"\b(sellos?|pegatinas?)\b|pasaporte de la expo"), "/sellos", "los sellos de la Expo"),
     (re.compile(r"\bforo\b"), "/foro", "el foro"),
     (re.compile(r"\bmapa\b"), "/mapa", "el mapa"),
     (re.compile(r"\bzonas?\b"), "/zonas", "las zonas"),
