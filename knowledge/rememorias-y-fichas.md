@@ -12,8 +12,8 @@ Una **re-memoria** es cada elemento documentado de la Expo 92: un pabellón, una
 Cada re-memoria tiene una **ficha de datos** con campos específicos según su tipo (por ejemplo, un pabellón tiene arquitecto, país, superficie…). En la ficha ves:
 
 - **Datos %**: cuánto de completa está la ficha.
-- **Recreación %**: cuánto se ha avanzado en su recreación 3D (aspectos como exterior, interior, planos, vídeo de presentación…).
-- Fotos, planos, vídeos y el modelo 3D cuando existe.
+- **Recreación %**: cuánto se ha avanzado en su recreación (la hace el equipo).
+- Fotos, vídeos, documentos de la Biblioteca que hablan de ella, los sellos de su pabellón, los hilos del foro y quién trabajó allí.
 
 ## Cómo mejorar una ficha
 

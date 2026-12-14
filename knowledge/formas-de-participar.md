@@ -1,22 +1,25 @@
 ---
-title: Formas de participar (no hace falta saber 3D)
+title: Formas de participar
 url: /participate
 ---
 
 # Formas de participar
 
-**No necesitas saber 3D** para participar en re-Expo92. Hay siete perfiles de contribución, para todos los niveles:
+**No necesitas saber 3D** para participar en re-Expo92: la recreación 3D la hace el equipo. Estas son las vías abiertas (todo pasa por revisión antes de publicarse):
 
-1. **Fotos y recuerdos** — para todo el mundo: aporta tus fotos y vivencias de la Expo 92.
-2. **¿Tienes modelos 3D de la Expo ya hechos?** — el modelado lo hace el equipo, pero si tienes piezas terminadas escribe a contacto@reexpo92.com y las revisamos con tu crédito.
-3. **Investigación y documentación** — para todo el mundo: busca datos, planos y fotos para las fichas.
-4. **Vídeo de presentación** — para editores: vídeos para la pantalla de entrada de los edificios.
-5. **Mapa del recinto** — para cartógrafos: coloca elementos y dibuja zonas.
-6. **Unity y efectos** — para desarrolladores (en la fase del Recinto).
-7. **Revisión / staff** — por solicitud.
+1. **Fotos y recuerdos** — para todo el mundo: sube tus fotos de la Expo 92 en /fotos/subir.
+2. **Investigación y documentación** — para todo el mundo: busca datos, planos y fotos para las fichas de las re-memorias y propón cambios.
+3. **Vídeo de presentación** — para editores de vídeo.
+4. **Mapa del recinto** — coloca elementos y dibuja zonas en /mapa.
+5. **Revisión** — por solicitud: revisar las aportaciones de los demás.
 
-Toda contribución **pasa por revisión** antes de publicarse.
+Y además:
 
-## Tu panel de colaboración (/colabora)
+- **La gente de la Expo** (/gente): si trabajaste en la Expo 92, añádete al censo.
+- **La programación de cada día** (/nucleo/programacion): aporta lo que recuerdes de un espectáculo o la hoja de un día.
+- **El foro** (/foro): comparte recuerdos y ayuda a otros a encontrar los suyos.
+- **¿Tienes objetos, documentos o modelos 3D de la Expo?** Escribe a contacto@reexpo92.com.
 
-Se adapta a tus perfiles y tiene cuatro cosas: **qué hacer ahora** (misiones recomendadas), **asignación visible** de piezas ("me lo asigno", caduca a los 30 días), un **pasaporte con 20 sellos** por hitos, y **rankings** de la comunidad.
+## Tu panel: Mi espacio (/colabora)
+
+Se adapta a tus perfiles: qué hacer ahora, tus aportaciones, tus mensajes y un **pasaporte de sellos de logros** que se ganan solos con lo que vas aportando.

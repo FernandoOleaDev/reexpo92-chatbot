@@ -7,23 +7,23 @@ url: /fotos
 
 ## Archivo de fotos (/fotos)
 
-El **archivo fotográfico de la comunidad** reúne fotos de la Expo 92. Puedes filtrarlas, ver **álbumes en 3D** (pasar páginas como un libro) y, al hacer clic en una foto, abrir su ficha. Hay también **álbumes especiales** creados por el equipo.
+El **archivo fotográfico de la comunidad** reúne fotos de la Expo 92. Puedes filtrarlas, ver **álbumes en 3D** (pasar páginas como un libro) y, al hacer clic en una foto, abrir su ficha. Hay también **álbumes especiales** creados por el equipo. Las fotos retocadas o generadas con inteligencia artificial llevan una **marca «IA»** sobre la imagen; si ves una sin marcar, puedes reportarla.
 
 ## Foro (/foro)
 
 El **Foro Expo92** es el lugar para charlar sobre la Expo. Se lee sin cuenta; para escribir necesitas estar registrado. Puedes enlazar hilos con pabellones y zonas, y compartir fotos (que pueden pasar al archivo). Hay moderación para mantenerlo sano y respetuoso.
 
-## Vídeos de archivo (/investigacion)
+## Archivo de la época (/archivo)
 
-Colección de vídeos de la Expo 92 en YouTube, muchos con transcripción disponible.
+Fotos, vídeos y bibliografía originales de la Expo 92 en un solo sitio, con tres pestañas: **fotos** (galerías de época), **vídeos** (muchos con transcripción) y **bibliografía** (las fuentes y referencias que usamos).
 
-## Recopilación (/recopilacion)
+## Noticias (/news)
 
-Nuestro archivo multimedia propio: cientos de imágenes, vídeos y descargas.
+Las noticias del proyecto: novedades y avances.
 
-## Bibliografía (/bibliografia)
+## Nuevo esta semana (/novedades)
 
-Las fuentes y referencias que usamos: sitios, archivos, PDFs y publicaciones sobre la Expo 92.
+Todo lo publicado cada semana: fotos, documentos, gente, foro y fichas.
 
 ## Zonas (/zonas)
 

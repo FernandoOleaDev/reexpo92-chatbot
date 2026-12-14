@@ -5,7 +5,7 @@ url: /colabora
 
 # Cómo colaborar en re-Expo92
 
-Colaborar es gratis y hay tareas para todos los niveles. Todo se organiza desde tu panel en **/colabora**.
+Colaborar es gratis y hay tareas para todos los niveles. Todo se organiza desde **Mi espacio** (/colabora), tu panel personal.
 
 ## Perfiles de colaborador
 
@@ -20,8 +20,14 @@ El **modelado 3D y Unity están en pausa**: la recreación la hace el equipo y n
 
 ## Primeros pasos
 
-1. Entra en **/colabora**: verás la sección "Qué hacer ahora" con tareas recomendadas para ti.
+1. Entra en **Mi espacio** (/colabora): verás qué puedes hacer ahora, con tareas recomendadas para ti.
 2. Activa el perfil que quieras desde tu perfil (/profile) o desde /colabora.
 3. Elige una re-memoria que te interese y empieza: puedes proponer cambios en su ficha o subir fotos.
 
-Ganas "sellos" en tu pasaporte según vas aportando.
+Ganas "sellos" en tu pasaporte de logros según vas aportando (no confundir con los sellos de la Expo de /sellos).
+
+## Otras formas de aportar
+
+- **La gente de la Expo** (/gente/sumate): si trabajaste en la Expo, añádete.
+- **La programación de cada día** (/nucleo/programacion): aporta lo que sepas de un espectáculo o sube la hoja de programación de un día.
+- **El foro** (/foro): cuenta tus recuerdos o pregunta.

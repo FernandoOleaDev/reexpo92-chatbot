@@ -36,17 +36,33 @@ KNOWN_PAGES = {
     "/mapa": "Mapa interactivo del recinto de la Expo 92",
     "/re-memories": "Catálogo de re-memorias (pabellones, esculturas, etc.)",
     "/fotos": "Archivo fotográfico de la comunidad",
+    "/fotos/subir": "Subir tus fotos de la Expo 92",
     "/zonas": "Zonas del recinto",
     "/foro": "Foro de la comunidad",
-    "/investigacion": "Vídeos de archivo",
-    "/recopilacion": "Recopilación multimedia (imágenes, vídeos, descargas)",
-    "/bibliografia": "Bibliografía y fuentes",
+    "/archivo": "Archivo de la época: fotos, vídeos y bibliografía originales",
+    "/nucleo": "El Núcleo: el ordenador de información de la Expo 92, por áreas",
+    "/nucleo/programacion": "La programación de cada uno de los 176 días de la Expo",
+    "/biblioteca": "Biblioteca: folletos, guías, revistas y libros digitalizados, buscables por dentro",
+    "/gente": "La gente de la Expo: quién trabajó en la Expo 92",
+    "/gente/sumate": "Añadirte a La gente de la Expo",
+    "/novedades": "Nuevo esta semana: lo último publicado",
+    "/news": "Noticias del proyecto",
     "/sellos": "Los sellos de la Expo: los sellos y pegatinas del pasaporte, con un pasaporte para sellar",
-    "/colabora": "Cómo colaborar en el proyecto",
+    "/museo": "Museo virtual (en obras)",
+    "/recreacion": "El recinto en 3D (en obras)",
+    "/participate": "Formas de participar",
+    "/colabora": "Mi espacio: el panel personal para colaborar",
+    "/colaboradores": "Colaboradores del proyecto",
+    "/patrocinio": "Patrocinio",
+    "/contact": "Contacto",
+    "/registro": "Crear una cuenta o entrar",
+    "/condiciones-uso": "Condiciones de uso y derechos",
     "/ayuda": "Ayuda de la web",
 }
-# prefijos permitidos para navegación (incluye deep-links a fichas)
-_NAV_ALLOW = re.compile(r"^/(mapa|re-memories|fotos|zonas|foro|investigacion|recopilacion|bibliografia|sellos|colabora|ayuda)(/|$|\?)")
+# prefijos permitidos para navegación (incluye deep-links a fichas y a las áreas del Núcleo)
+_NAV_ALLOW = re.compile(
+    r"^/(mapa|re-memories|fotos|zonas|foro|archivo|nucleo|biblioteca|gente|novedades|news|sellos|museo|"
+    r"recreacion|participate|colabora|colaboradores|patrocinio|contact|registro|condiciones-uso|ayuda)(/|$|\?)")
 
 SOCIAL = [
     (re.compile(r"\b(hola|buenas|hey|eoo?|saludos)\b", re.I),
@@ -298,18 +314,28 @@ _GO_VERB = re.compile(
     r"\bve a\b|\bve al\b|\bvete a\b|\babre\b|\babrir\b|ll[eé]vanos|acc[eé]der a)", re.I)
 _NAV_TARGETS = [
     (re.compile(r"\b(sellos?|pegatinas?)\b|pasaporte de la expo"), "/sellos", "los sellos de la Expo"),
+    (re.compile(r"\bprogramaci|espectaculos? de(l)? d[ií]a|que hab[ií]a (el|cada) d[ií]a"), "/nucleo/programacion", "la programación de cada día"),
+    (re.compile(r"\bnucleo\b"), "/nucleo", "El Núcleo"),
+    (re.compile(r"\bbibliotec|folletos?|revistas?"), "/biblioteca", "la biblioteca"),
+    (re.compile(r"\bgente de la expo|trabajadores|azafatas?|censo"), "/gente", "La gente de la Expo"),
+    (re.compile(r"\bnovedades|nuevo esta semana|lo ultimo"), "/novedades", "Nuevo esta semana"),
+    (re.compile(r"\bnoticias\b"), "/news", "las noticias"),
     (re.compile(r"\bforo\b"), "/foro", "el foro"),
     (re.compile(r"\bmapa\b"), "/mapa", "el mapa"),
     (re.compile(r"\bzonas?\b"), "/zonas", "las zonas"),
+    (re.compile(r"\bsubir (mis |unas |las )?fotos"), "/fotos/subir", "subir fotos"),
     (re.compile(r"\b(fotos?|galer|archivo fotogr)"), "/fotos", "el archivo de fotos"),
     (re.compile(r"\b(videos?|v[ií]deos?)\b"), "/archivo?tab=videos", "los vídeos"),
-    (re.compile(r"\b(bibliograf|fuentes)"), "/bibliografia", "la bibliografía"),
+    (re.compile(r"\b(bibliograf|fuentes)"), "/archivo?tab=biblio", "la bibliografía"),
+    (re.compile(r"\barchivo\b"), "/archivo", "el archivo de la época"),
     (re.compile(r"\bmuseo\b"), "/museo", "el museo"),
-    (re.compile(r"\bcolabora"), "/colabora", "colaborar"),
+    (re.compile(r"\bmi espacio\b|\bcolabora"), "/colabora", "Mi espacio"),
     (re.compile(r"\b(recinto|reconstrucc|recreaci)"), "/recreacion", "el recinto 3D"),
     (re.compile(r"\b(re-?memorias?|catalogo|pabellones)\b"), "/re-memories", "el catálogo de re-memorias"),
+    (re.compile(r"\bregistr"), "/registro", "el registro"),
+    (re.compile(r"\bcontacto\b"), "/contact", "el contacto"),
     (re.compile(r"\bayuda\b"), "/ayuda", "la ayuda"),
-    (re.compile(r"\brecopilaci"), "/recopilacion", "la recopilación"),
+    (re.compile(r"\brecopilaci"), "/archivo?tab=fotos", "el archivo de la época"),
 ]
 
 
@@ -335,15 +361,16 @@ _ABOUT = re.compile(
     r"en que consiste|de que trata|que se (puede )?hace(r)? (aqui|en esta web))",
     re.I)
 _ABOUT_REPLY = (
-    "**re-Expo92** es un proyecto [azul]colaborativo[/azul] sobre la Expo 92 de Sevilla con una gran misión 🌈:\n\n"
+    "**re-Expo92** es un proyecto [azul]abierto y colaborativo[/azul] sobre la Expo 92 de Sevilla, sin ánimo de "
+    "lucro, que dirige y desarrolla Fernando Olea 🌈:\n\n"
     "- [naranja]Recrear la Expo en 3D[/naranja] para revivirla en **móvil, PC y realidad virtual** — volver a "
-    "pasear por el recinto.\n"
-    "- Ser el [naranja]gran archivo de TODO lo de la Expo[/naranja]: fotos, documentos, vídeos, audios y datos.\n"
-    "- Un **museo 3D** con objetos de la Expo [amarillo]escaneados[/amarillo] (folletos, entradas, recuerdos, "
-    "merchandising…).\n\n"
-    "Entre toda la comunidad lo documentamos y modelamos para que la Expo 92 no se pierda. Es sin ánimo de lucro.\n\n"
-    "Puedes explorar el catálogo y el mapa, ver el archivo de fotos y vídeos, o **colaborar** (fotos, "
-    "investigación, modelado 3D, escaneo de objetos, mapa). Pregúntame lo que quieras."
+    "pasear por el recinto (la recreación la hace el equipo).\n"
+    "- Ser el [naranja]gran archivo de TODO lo de la Expo[/naranja]: fotos de la gente, la **Biblioteca** de "
+    "folletos y revistas, **El Núcleo** con la programación de cada día, **La gente de la Expo**, los "
+    "**sellos del pasaporte**, vídeos y datos.\n"
+    "- Un **museo virtual** con objetos de la Expo digitalizados (en obras).\n\n"
+    "Puedes explorar todo eso, ver **Nuevo esta semana** o **colaborar**: fotos, investigación de las fichas, "
+    "añadirte a La gente de la Expo, el mapa o el foro. Pregúntame lo que quieras."
 )
 
 # "¿Quién ha creado esto?" → la historia del creador (fija). No confundir con "¿quién eres?"

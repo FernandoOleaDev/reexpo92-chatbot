@@ -5,13 +5,13 @@ url: /registro
 
 # Cómo registrarse y acceder
 
-## Registro por invitación
+## Registro
 
-El registro en re-Expo92 es **por invitación**. Necesitas un enlace con una clave de invitación (`/registro?invitacion=CLAVE`). En esa página hay dos pestañas: "Crea tu cuenta" y "Ya tengo cuenta" (para iniciar sesión). También puedes entrar con tu cuenta de Google.
-
-Si no tienes invitación, pide una a alguien del equipo.
+El registro es **libre y gratuito** en **/registro**. En esa página hay dos pestañas: "Crea tu cuenta" y "Ya tengo cuenta" (para iniciar sesión). También puedes entrar con tu cuenta de Google.
 
 ## Tu cuenta
+
+Tu panel personal es **Mi espacio** (/colabora): ahí ves qué puedes hacer, tus aportaciones, tus mensajes y tu pasaporte de sellos de logros.
 
 En **/mi cuenta** (/profile) puedes:
 
@@ -28,5 +28,5 @@ En **/recuperar** puedes pedir un correo para restablecerla.
 ## Roles
 
 - **Visitante**: explora el contenido publicado.
-- **Colaborador**: además aporta (fichas, fotos, modelos, mapa).
+- **Colaborador**: además aporta (propuestas a las fichas, fotos, mapa).
 - **Staff / Admin**: revisa, coordina y administra.

@@ -13,4 +13,4 @@ Se está construyendo una experiencia **WebGL caminable** por la Cartuja de 1992
 
 También se está montando un **museo virtual**: una sala 3D para ver de cerca documentos, folletos, entradas, peluches de Curro y merchandising de coleccionistas, recorrible en ordenador, móvil y VR (en móvil, con visita guiada automática).
 
-Puedes ayudar a **digitalizar objetos en 3D** con la app gratuita **Polycam**; si tienes una colección grande, el equipo puede acercarse a digitalizarla. Los objetos entran al museo con el **crédito de su dueño**. También se aceptan solo fotos (van a la galería fotográfica).
+Si tienes objetos de la Expo 92, escribe a contacto@reexpo92.com: el equipo puede acercarse a digitalizarlos (según disponibilidad) y la pieza entra en el museo con el **nombre de su dueño**. También puedes subir fotos de tus objetos al archivo fotográfico.
