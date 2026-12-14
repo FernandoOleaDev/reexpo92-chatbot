@@ -13,6 +13,9 @@ import requests
 from . import config
 
 _TIMEOUT = 30
+# Una sola sesión HTTP para todo el proceso: reutiliza la conexión TLS con Supabase
+# en vez de abrir una nueva en cada llamada (hay varias por pregunta).
+_http = requests.Session()
 
 
 def _headers(extra: dict | None = None) -> dict:
@@ -32,7 +35,7 @@ def _rest(path: str) -> str:
 
 def select(table: str, params: dict[str, Any]) -> list[dict]:
     """SELECT vía PostgREST. `params` en sintaxis PostgREST (p.ej. {'select': '*', 'updated_at': 'gt.<iso>'})."""
-    r = requests.get(_rest(table), headers=_headers(), params=params, timeout=_TIMEOUT)
+    r = _http.get(_rest(table), headers=_headers(), params=params, timeout=_TIMEOUT)
     r.raise_for_status()
     return r.json()
 
@@ -45,7 +48,7 @@ def select_all(table: str, params: dict[str, Any], page: int = 1000) -> list[dic
     start = 0
     while True:
         h = _headers({"Range-Unit": "items", "Range": f"{start}-{start + page - 1}"})
-        r = requests.get(_rest(table), headers=h, params=params, timeout=_TIMEOUT)
+        r = _http.get(_rest(table), headers=h, params=params, timeout=_TIMEOUT)
         r.raise_for_status()
         batch = r.json()
         out.extend(batch)
@@ -61,7 +64,7 @@ def upsert(table: str, rows: list[dict], on_conflict: str | None = None) -> None
     prefer = "resolution=merge-duplicates,return=minimal"
     if on_conflict:
         params["on_conflict"] = on_conflict
-    r = requests.post(
+    r = _http.post(
         _rest(table), headers=_headers({"Prefer": prefer}), params=params,
         json=rows, timeout=_TIMEOUT,
     )
@@ -69,20 +72,20 @@ def upsert(table: str, rows: list[dict], on_conflict: str | None = None) -> None
 
 
 def insert(table: str, row: dict) -> None:
-    r = requests.post(
+    r = _http.post(
         _rest(table), headers=_headers({"Prefer": "return=minimal"}), json=row, timeout=_TIMEOUT,
     )
     r.raise_for_status()
 
 
 def delete(table: str, params: dict[str, Any]) -> None:
-    r = requests.delete(_rest(table), headers=_headers({"Prefer": "return=minimal"}),
+    r = _http.delete(_rest(table), headers=_headers({"Prefer": "return=minimal"}),
                         params=params, timeout=_TIMEOUT)
     r.raise_for_status()
 
 
 def rpc(fn: str, payload: dict) -> Any:
-    r = requests.post(f"{config.SUPABASE_URL}/rest/v1/rpc/{fn}", headers=_headers(),
+    r = _http.post(f"{config.SUPABASE_URL}/rest/v1/rpc/{fn}", headers=_headers(),
                       json=payload, timeout=_TIMEOUT)
     r.raise_for_status()
     return r.json()
@@ -91,7 +94,7 @@ def rpc(fn: str, payload: dict) -> Any:
 def count(table: str, params: dict[str, Any] | None = None) -> int:
     p = dict(params or {})
     p["select"] = "id"
-    r = requests.get(_rest(table), headers=_headers({"Prefer": "count=exact", "Range": "0-0"}),
+    r = _http.get(_rest(table), headers=_headers({"Prefer": "count=exact", "Range": "0-0"}),
                      params=p, timeout=_TIMEOUT)
     r.raise_for_status()
     cr = r.headers.get("content-range", "")  # "0-0/1234"

@@ -12,6 +12,8 @@ Uso:
     pip install -r requirements.txt
     python3 index_local.py        # incremental (solo lo nuevo)
     python3 index_local.py --all  # completo (reconstruye todo el índice)
+    python3 index_local.py --limpiar            # lista lo indexado que ya no existe
+    python3 index_local.py --limpiar --aplicar  # y lo borra
 """
 import os
 import pathlib
@@ -40,6 +42,17 @@ def main() -> None:
 
     sys.path.insert(0, str(HERE))
     from app import indexer  # importar DESPUÉS de cargar el entorno (config lo lee al importar)
+
+    if "--limpiar" in sys.argv:
+        apply = "--aplicar" in sys.argv
+        report = indexer.prune_orphans(apply=apply)
+        if not report:
+            print("✓ Nada que limpiar: todo lo indexado sigue existiendo.")
+        for st, ids in report.items():
+            print(f"{'Borrado' if apply else 'Sobra'} · {st}: {len(ids)} → {', '.join(ids[:8])}{' …' if len(ids) > 8 else ''}")
+        if report and not apply:
+            print("\nPara borrarlo: python3 index_local.py --limpiar --aplicar")
+        return
 
     full = "--all" in sys.argv or "--todo" in sys.argv
     only = None

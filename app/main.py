@@ -42,9 +42,16 @@ def _startup():
 
 
 # ── público: el chat ────────────────────────────────────────────────────────────
+class HistItem(BaseModel):
+    role: str
+    text: str
+
+
 class ChatIn(BaseModel):
     question: str
     session_id: str | None = None
+    # Últimos mensajes de la conversación (opcional; la web antigua no lo manda).
+    history: list[HistItem] | None = None
 
 
 def _client_ip(request: Request) -> str:
@@ -102,7 +109,9 @@ def post_chat(body: ChatIn, request: Request):
         raise HTTPException(429, "Demasiadas preguntas seguidas, espera un momento 🙂")
     if body.session_id and not _rate_ok(f"s:{body.session_id[:64]}", config.CHAT_RATE_PER_MIN):
         raise HTTPException(429, "Demasiadas preguntas seguidas, espera un momento 🙂")
-    return chat.answer(q, body.session_id)
+    history = [{"role": "curro" if h.role == "curro" else "user", "text": (h.text or "")[:500]}
+               for h in (body.history or [])[-6:]]
+    return chat.answer(q, body.session_id, history)
 
 
 # ── embeddings (interno / futuro) ────────────────────────────────────────────────

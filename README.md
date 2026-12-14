@@ -14,7 +14,7 @@ El modelo de embeddings es `intfloat/multilingual-e5-base` (768 dim), el mismo q
 
 ```
 Web (re-Expo92)  ──POST /chat──►  reexpo92-chatbot (Railway)  ──►  Supabase pgvector (kb_chunks)
-                                        │  embeddings e5-base          │  match_kb()
+                                        │  embeddings e5-base          │  match_kb_mix()
                                         │  Groq (redacción)            │  rag_queries (monitor)
                                         └─ panel + indexador ──lee──►  re_memories, community_photos, /ayuda, knowledge/
 ```
@@ -46,7 +46,9 @@ uvicorn app.main:app --reload --port 8000
 | `SUPABASE_SERVICE_ROLE_KEY` | sí | Clave service_role (secreta) |
 | `RAG_ADMIN_USER` / `RAG_ADMIN_PASS` | sí (pass) | Login del panel |
 | `GROQ_API_KEY` | recomendada | Sin ella, el chat va en modo "solo búsqueda" |
-| `GROQ_MODEL` | no | Modelo por defecto (editable en el panel) |
+| `GROQ_MODEL` | no | Modelo principal, `openai/gpt-oss-120b` (editable en el panel) |
+| `GROQ_FALLBACK_MODEL` | no | Respaldo si el principal agota su cupo o falla, `openai/gpt-oss-20b` |
+| `TORCH_THREADS` | no | Hilos de PyTorch para el vector de la pregunta (2; con los de por defecto tardaba segundos) |
 | `REINDEX_CRON` | no | Hora "HH:MM" UTC del reindexado automático |
 | `AYUDA_URL` | no | URL de /ayuda a indexar |
 | `CORS_ORIGINS` | no | Dominios que pueden llamar a /chat |
@@ -75,5 +77,20 @@ Cada vez que amplíes contenido, vuelve a ejecutar `python3 index_local.py` (inc
 ## Base de datos
 
 Las tablas (`kb_chunks`, `rag_index_state`, `rag_queries`, `rag_settings`, `rag_ratelimit`)
-y la función `match_kb` se crean con las migraciones `feat_rag_curro_chatbot` y
+y las funciones `match_kb` y `match_kb_mix` (la que usa el chat: los mejores fragmentos de cada tipo) se crean con las migraciones `feat_rag_curro_chatbot` y
 `feat_rag_conversaciones_y_ratelimit` en el proyecto Supabase de re-Expo92.
+
+
+## Banco de pruebas
+
+`eval/preguntas.json` reúne preguntas reales de `rag_queries` con lo que se espera de cada
+respuesta (modo, enlaces, palabras que deben o no deben salir). Pásalo antes y después de
+tocar `app/chat.py`:
+
+```bash
+python3 eval/run.py --url https://reexpo92-chatbot-production.up.railway.app --etiqueta antes
+python3 eval/run.py --url http://localhost:8099 --etiqueta despues
+```
+
+Espera entre preguntas para no agotar el cupo de Groq (es el mismo que usan los visitantes).
+Los resultados quedan en `eval/resultados/` (fuera de git).

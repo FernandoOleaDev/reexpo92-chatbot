@@ -215,3 +215,46 @@ def start_async(full: bool = False, only: list[str] | None = None) -> bool:
 
     threading.Thread(target=_job, daemon=True).start()
     return True
+
+
+# ── limpieza: fragmentos de documentos que ya no existen en su fuente ─────────────
+def _indexed_ids(source_type: str) -> set[str]:
+    rows = db.select_all("kb_chunks", {"select": "source_id", "source_type": f"eq.{source_type}",
+                                       "order": "id.asc"})
+    return {r["source_id"] for r in rows}
+
+
+def _current_ids() -> dict[str, set[str]]:
+    """Ids VIGENTES de cada fuente (listas completas, no el lote incremental)."""
+    cur: dict[str, set[str]] = {}
+    cur["knowledge"] = {d["source_id"] for d in sources.fetch_knowledge()}
+    cur["re_memory"] = {str(r["id"]) for r in db.select_all(
+        "re_memories", {"select": "id", "order": "id.asc"})}
+    cur["photo"] = {str(r["id"]) for r in db.select_all(
+        "community_photos", {"select": "id", "status": "eq.aprobada", "order": "id.asc"})}
+    cur["video"] = {d["source_id"] for d in sources.fetch_videos()}
+    cur["ayuda"] = {d["source_id"] for d in sources.fetch_ayuda()}
+    return cur
+
+
+def prune_orphans(apply: bool = False) -> dict[str, list[str]]:
+    """Borra (con apply=True) los fragmentos cuyo documento ya no está en su fuente.
+
+    Salvaguarda: un tipo cuya fuente devuelve CERO documentos no se toca nunca. En
+    Railway no existen las transcripciones y `fetch_videos()` devuelve [], así que sin
+    esta regla se borrarían todos los vídeos. Por eso esto solo se lanza en local.
+    """
+    report: dict[str, list[str]] = {}
+    for st, current in _current_ids().items():
+        if not current:
+            continue
+        orphans = sorted(_indexed_ids(st) - current)
+        if not orphans:
+            continue
+        report[st] = orphans
+        if apply:
+            for i in range(0, len(orphans), 50):
+                batch = orphans[i:i + 50]
+                quoted = ",".join('"' + x.replace('"', '') + '"' for x in batch)
+                db.delete("kb_chunks", {"source_type": f"eq.{st}", "source_id": f"in.({quoted})"})
+    return report

@@ -20,7 +20,12 @@ def _get():
     if _model is None:
         with _lock:
             if _model is None:
+                import torch
                 from sentence_transformers import SentenceTransformer
+                # PyTorch lanza por defecto un hilo por procesador de la MÁQUINA física
+                # (decenas en Railway) y se estorban en la CPU compartida: una pregunta
+                # tardaba segundos. Con pocos hilos, unos milisegundos.
+                torch.set_num_threads(config.TORCH_THREADS)
                 _model = SentenceTransformer(config.EMBED_MODEL)
     return _model
 

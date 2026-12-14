@@ -18,7 +18,11 @@ SUPABASE_SERVICE_ROLE_KEY = _clean(os.getenv("SUPABASE_SERVICE_ROLE_KEY"))
 
 # ── Groq (capa de generación; si falta, el chat cae a modo "solo búsqueda") ─────
 GROQ_API_KEY = _clean(os.getenv("GROQ_API_KEY"))
-GROQ_MODEL = _clean(os.getenv("GROQ_MODEL")) or "openai/gpt-oss-20b"
+GROQ_MODEL = _clean(os.getenv("GROQ_MODEL")) or "openai/gpt-oss-120b"
+# Si el principal agota su cupo (429), falla o tarda demasiado, se prueba este.
+# Cada modelo tiene su propio cupo gratuito en Groq. Vacío = sin respaldo.
+GROQ_FALLBACK_MODEL = _clean(os.getenv("GROQ_FALLBACK_MODEL")) or "openai/gpt-oss-20b"
+GROQ_TIMEOUT = float(_clean(os.getenv("GROQ_TIMEOUT")) or "20")
 GROQ_BASE_URL = _clean(os.getenv("GROQ_BASE_URL")) or "https://api.groq.com/openai/v1"
 
 # ── Secreto para /embed (uso interno / futuro WebGL-Unity) ──────────────────────
@@ -31,6 +35,7 @@ RAG_ADMIN_PASS = _clean(os.getenv("RAG_ADMIN_PASS"))  # sin default: si está va
 # ── Embeddings ──────────────────────────────────────────────────────────────────
 EMBED_MODEL = _clean(os.getenv("EMBED_MODEL")) or "intfloat/multilingual-e5-base"
 EMBED_DIM = int(_clean(os.getenv("EMBED_DIM")) or "768")
+TORCH_THREADS = int(_clean(os.getenv("TORCH_THREADS")) or "2")
 
 # ── Indexado ────────────────────────────────────────────────────────────────────
 # Cron interno (APScheduler). Formato "HH:MM" UTC, o vacío para desactivar.
