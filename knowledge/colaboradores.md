@@ -5,7 +5,7 @@ url: /colaboradores
 
 # Colaboradores de re-Expo92
 
-re-Expo92 no lo hace una sola persona: cuenta con **colaboradores oficiales** que aportan modelos, datos, documentación y archivo. Puedes verlos en la página **/colaboradores**.
+re-Expo92 no lo hace una sola persona: cuenta con **colaboradores oficiales** que aportan datos, documentación, archivo y otros materiales. Puedes verlos en la página **/colaboradores**.
 
 ## Colaboradores oficiales
 

@@ -1,22 +1,20 @@
 ---
-title: Cómo funciona la reconstrucción 3D
-url: /participate
+title: Cómo se hace la reconstrucción 3D
+url: /recreacion
 ---
 
 # La reconstrucción 3D de la Expo 92
 
-La reconstrucción usa **un solo motor: Unity 6.3 WebGL**, compartido entre escritorio y móvil (en móvil, con ajustes de calidad más agresivos). Funcionará en el navegador, sin instalar nada.
-
 ## Quién la hace
 
-Desde septiembre de 2026, **el modelado 3D lo lleva el equipo del proyecto** con herramientas propias. No hay taller abierto, no se pueden subir modelos y no existe un banco de modelos público: el material 3D (modelos, planos y documentación técnica) es **interno** y no se publica ni se cede.
+**El modelado 3D lo hace internamente el equipo de re-Expo92.** Los modelos se están haciendo de cero, todos con la misma técnica, para que encajen entre sí, estén bien optimizados y tengan el nivel de detalle que buscamos en todo el recinto.
 
-Quien colaboró modelando antes conserva su crédito, sus modelos aprobados y el acceso de consulta a los planos.
+El modelado no está abierto a la colaboración: no se pueden subir modelos 3D ni pedir un perfil de modelador, y no hay taller, encargos ni banco de modelos público. Los modelos, los planos y la documentación técnica son **material interno** y no se publican ni se ceden.
 
-## ¿Tengo modelos hechos y quiero aportarlos?
+## ¿Y quien modeló antes?
 
-Escribe a **contacto@reexpo92.com** diciendo de qué pieza es el modelo. El equipo lo revisa y, si entra en la recreación, te acredita como autor.
+En la primera etapa hubo personas que modelaron piezas para el proyecto. Se lo agradecemos mucho: su trabajo sigue guardado y conservan su crédito.
 
-## Qué sí está abierto
+## ¿Puedo ayudar con la reconstrucción?
 
-Investigación y documentación de las fichas, fotos de la comunidad, el mapa del recinto, el foro y «La gente de la Expo». Ahí es donde más falta hace ayuda.
+Sí, sin modelar. Para reconstruir bien cada edificio hacen falta datos y fotos: puedes completar las fichas de las re-memorias, subir tus fotos de la Expo, colocar elementos en el mapa, escribir en el foro o añadirte a «La gente de la Expo» si trabajaste allí. Se empieza en **Mi espacio** (/colabora).

@@ -16,7 +16,7 @@ Eliges uno o varios perfiles según lo que te apetezca hacer:
 - **Mapa**: ayudar a colocar elementos y dibujar zonas en el mapa. Perfil abierto.
 - **Perfiles de revisor** (revisor de datos, revisor de fotos): por solicitud, con una breve motivación.
 
-El **modelado 3D y Unity están en pausa**: la recreación la hace el equipo y no se pueden pedir esos perfiles. Si tienes modelos de la Expo ya hechos, escribe a contacto@reexpo92.com.
+El **modelado 3D** lo hace internamente el equipo de re-Expo92: no hay perfil de modelador ni se pueden subir modelos.
 
 ## Primeros pasos
 
