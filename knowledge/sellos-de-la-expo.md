@@ -5,11 +5,11 @@ url: /sellos
 
 # Los sellos de la Expo (el pasaporte de la Expo 92)
 
-En la Expo 92 se compraba un **pasaporte** a la entrada y **cada pabellón ponía su sello**. En **/sellos** están todos: los sellos y las pegatinas del pasaporte, **digitalizados y cedidos por Raimundo Palma Pajuelo**. Sin su trabajo esta página no existiría.
+En la Expo 92 se compraba un **pasaporte** a la entrada y **cada pabellón ponía su sello**. En **/sellos** están todos: los sellos y las pegatinas del pasaporte, **digitalizados y cedidos por Raimundo Palma Pajuelo**. Sin su trabajo esta página no existiría. Otras 26 piezas las ha aportado **RBC**, del foro.
 
 ## Qué hay
 
-- **357 piezas**: los **160 sellos del cartel oficial**, **55 variantes** (sellos que cambiaban según el día o tenían otra versión), **46 de marcas y servicios** y **96 pegatinas**.
+- **383 piezas**: los **160 sellos del cartel oficial**, **57 variantes** (sellos que cambiaban según el día o tenían otra versión), **54 de marcas y servicios** y **112 pegatinas**.
 - **El cartel**: el cartel oficial «Sellos conmemorativos oficiales», entero. Pulsando en un sello se abre su ficha. El cartel está también en la **Biblioteca**.
 - **La colección**: todos los sellos y pegatinas, con buscador y filtros por tipo (cartel oficial, variantes, marcas y servicios, pegatinas) y por color de la tinta.
 - **La ficha de cada sello**: la imagen en grande, lo que pone, una nota cuando hace falta y el enlace a la ficha de su pabellón. Muchos tienen además la **versión en vector (SVG)**, que se ve con el botón «Vector» y se puede descargar.

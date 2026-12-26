@@ -22,6 +22,6 @@ Al final de /colaboradores están las personas, archivos y entidades que han hec
 - **Raimundo Palma Pajuelo**: los sellos y las pegatinas del pasaporte de la Expo 92, el cartel oficial de los sellos y las páginas del pasaporte, digitalizados por él (se ven en **/sellos**).
 - **IBM Corporate Archives**: diapositivas de 1992 de los puntos de información de IBM en la Expo 92.
 - **Asociación Legado Expo Sevilla**: los disquetes originales del Núcleo y álbumes, planos y publicaciones de su archivo.
-- **RBC**: una copia del CD-ROM «Descubra la Expo'92» (2003), con su carátula y su libreto.
+- **RBC**: una copia del CD-ROM «Descubra la Expo'92» (2003), con su carátula y su libreto, y 26 sellos y pegatinas del pasaporte de la Expo 92 que faltaban (se ven en **/sellos**).
 
 Si eres una entidad o proyecto y quieres colaborar, escribe a **contacto@reexpo92.com**.
