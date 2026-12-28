@@ -5,11 +5,11 @@ url: /sellos
 
 # Los sellos de la Expo (el pasaporte de la Expo 92)
 
-En la Expo 92 se compraba un **pasaporte** a la entrada y **cada pabellón ponía su sello**. En **/sellos** están todos: los sellos, las pegatinas y los cromos del pasaporte. Los sellos y las pegatinas los ha **digitalizado y cedido Raimundo Palma Pajuelo**. Sin su trabajo esta página no existiría. **RBC**, del foro, ha aportado otras 26 piezas y los 66 cromos de los pabellones.
+En la Expo 92 se compraba un **pasaporte** a la entrada y **cada pabellón ponía su sello**. En **/sellos** están todos: los sellos, las pegatinas y los cromos del pasaporte. Los sellos y las pegatinas los ha **digitalizado y cedido Raimundo Palma Pajuelo**. Sin su trabajo esta página no existiría. **RBC**, del foro, ha aportado otras 32 piezas y los 66 cromos de los pabellones.
 
 ## Qué hay
 
-- **449 piezas**: los **160 sellos del cartel oficial**, **57 variantes** (sellos que cambiaban según el día o tenían otra versión), **54 de marcas y servicios**, **112 pegatinas** y **66 cromos de los pabellones**.
+- **455 piezas**: los **160 sellos del cartel oficial**, **63 variantes** (sellos que cambiaban según el día o tenían otra versión), **54 de marcas y servicios**, **112 pegatinas** y **66 cromos de los pabellones**.
 - **Los cromos de los pabellones**: la colección completa de Blue Cow, 66 cromos adhesivos en 11 hojas de seis, con una foto de cada pabellón. El pasaporte traía dos de regalo y el resto se compraba en las tiendas de la Expo. Se ven con el filtro «Cromos de los pabellones» de la colección (**/sellos?v=coleccion&col=cromo**) y también en la ficha de cada pabellón.
 - **El cartel**: el cartel oficial «Sellos conmemorativos oficiales», entero. Pulsando en un sello se abre su ficha. El cartel está también en la **Biblioteca**.
 - **La colección**: todos los sellos, pegatinas y cromos, con buscador y filtros por tipo (cartel oficial, variantes, marcas y servicios, pegatinas, cromos) y por color de la tinta.
